@@ -39,8 +39,8 @@ Route::get('/Track', [UserController::class, 'track'])->name('track.code');
 
 
 
-Route::get('/auth/login', [LoginController::class, 'showLoginForm'])->name('login');
-Route::post('/auth/login', [LoginController::class, 'login'])->name('login.submit');
+// Route::get('/auth/login', [LoginController::class, 'showLoginForm'])->name('login');
+// Route::post('/auth/login', [LoginController::class, 'login'])->name('login.submit');
 
 // Auth / Signup
 Route::get('/auth/signup', [UserController::class, 'signup'])->name('signup');
