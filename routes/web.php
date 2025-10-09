@@ -9,6 +9,7 @@ use App\Http\Controllers\DeliveryController;
 use App\Http\Controllers\ShippingDetailsController;
 use App\Http\Controllers\TrackingController;
 use App\Http\Controllers\UsertrackingCcontroller;
+use App\Http\Controllers\HomeController;
 
 /*
 |--------------------------------------------------------------------------
@@ -16,15 +17,20 @@ use App\Http\Controllers\UsertrackingCcontroller;
 |--------------------------------------------------------------------------
 */
 
+// ==================== PUBLIC ROUTES ====================
+
+// Homepage
 Route::get('/', function () {
     return view('welcome');
 });
 
-// Authentication
+// Authentication (Laravel default)
 Auth::routes();
-Route::get('/home', [App\Http\Controllers\HomeController::class, 'index'])->name('home');
 
-// Public Pages
+// Default home route
+Route::get('/home', [HomeController::class, 'index'])->name('home');
+
+// Static / Public Pages
 Route::controller(UserController::class)->group(function () {
     Route::get('/Aboutus', 'About_us')->name('about.us');
     Route::get('/OurServices', 'Our_services')->name('Our.services');
@@ -33,42 +39,44 @@ Route::controller(UserController::class)->group(function () {
     Route::get('/Track', 'track')->name('track.code');
 });
 
-// Signup
+// User Signup
 Route::get('/auth/signup', [UserController::class, 'signup'])->name('signup');
 Route::post('/auth/create', [UserController::class, 'create_user'])->name('user.signup');
 
-// Password Reset via OTP
+// Password Reset via OTP (custom names to avoid conflicts)
 Route::controller(ForgotPasswordController::class)->group(function () {
-    Route::get('password/forgot', 'showOtpRequestForm')->name('password.request');
-    Route::post('password/forgot', 'sendOtp')->name('password.email');
+    Route::get('password/forgot', 'showOtpRequestForm')->name('password.otp.request');
+    Route::post('password/forgot', 'sendOtp')->name('password.otp.email');
     Route::get('password/otp', 'showOtpVerifyForm')->name('password.otp.form');
     Route::post('password/otp', 'verifyOtpAndReset')->name('password.otp.verify');
 });
 
-// OTP Verification
+// OTP Verification (email or phone)
 Route::controller(UserController::class)->group(function () {
     Route::get('/verify-otp/{token}', 'showVerifyOtpForm')->name('verify.otp');
     Route::post('/verify-otp', 'submitOtp')->name('verify.otp.submit');
     Route::post('/resend-otp', 'resendOtp')->name('resend.otp');
 });
 
-// Public tracking page
+// Public Tracking Page
 Route::get('/track/{trackingCode}', [UsertrackingCcontroller::class, 'track'])->name('tracking');
 
-// ====================== ADMIN ROUTES ======================
+// ==================== ADMIN ROUTES ====================
 Route::prefix('admin')->middleware(['auth', 'isAdmin'])->group(function () {
 
     // Dashboard
     Route::get('/dashboard', [AdminController::class, 'admin_dashboard'])->name('admin.dashboard');
 
-    // Users
-    Route::get('/user/create', [ShippingDetailsController::class, 'create'])->name('user.create');
-    Route::post('/users/store', [ShippingDetailsController::class, 'store'])->name('admin.users.store');
-    Route::get('/users', [ShippingDetailsController::class, 'users'])->name('users.list');
-    Route::get('/hiddenusers', [ShippingDetailsController::class, 'hiddenusers'])->name('users.listhidden');
-    Route::delete('/shipping-details/{id}', [ShippingDetailsController::class, 'destroy'])->name('shippingDetails.destroy');
+    // Users Management
+    Route::controller(ShippingDetailsController::class)->group(function () {
+        Route::get('/user/create', 'create')->name('user.create');
+        Route::post('/users/store', 'store')->name('admin.users.store');
+        Route::get('/users', 'users')->name('users.list');
+        Route::get('/hiddenusers', 'hiddenusers')->name('users.listhidden');
+        Route::delete('/shipping-details/{id}', 'destroy')->name('shippingDetails.destroy');
+    });
 
-    // Tracking
+    // Tracking Management
     Route::controller(TrackingController::class)->group(function () {
         Route::get('/trackingList', 'index')->name('trackings.index');
         Route::get('/tracking/create', 'create')->name('trackings.create');
