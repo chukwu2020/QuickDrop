@@ -68,34 +68,35 @@
     <div class="content">
         <p>Dear <strong>{{ $tracking->shippingDetail->client_name }}</strong>,</p>
 
-        <p>Thank you for choosing our logistics services! Your package has been registered in our system and is being prepared for shipment.</p>
+        <p>
+            A package has been shipped to you via <strong>QuickDrop Express</strong>.  
+            The shipment has been successfully registered in our system and is now being processed for delivery.  
+            You can track its progress at any time using the link below.
+        </p>
 
-       
-<div class="tracking-code">
-   
-        Tracking Number: <em>Will be provided once shipment is ready</em>
-    
-</div>
+        <div class="tracking-code">
+            Tracking Number: <em>Will be provided once shipment is ready</em>
+        </div>
 
-      <div class="details">
-    <p><strong>Shipment Details:</strong></p>
-    <ul>
-           <li><strong>From:</strong> {{ $tracking->shippingDetail->sender_name }}</li>
-        <li><strong>Recipient:</strong> {{ $tracking->shippingDetail->client_name }}</li>
-        <li><strong>Email:</strong> {{ $tracking->shippingDetail->client_email }}</li>
-        <li><strong>Phone:</strong> {{ $tracking->shippingDetail->client_phone }}</li>
-        <li><strong>Delivery Address:</strong> {{ $tracking->shippingDetail->client_address }}</li>
-        <li><strong>Luggage Items:</strong>
+        <div class="details">
+            <p><strong>Shipment Details:</strong></p>
             <ul>
-                @foreach($tracking->shippingDetail->client_luggage_items as $item)
-                    <li>{{ $item['type'] }} — Qty: {{ $item['quantity'] }} @if(!empty($item['weight'])) ({{ $item['weight'] }} kg) @endif</li>
-                @endforeach
+                <li><strong>From:</strong> {{ $tracking->shippingDetail->sender_name }}</li>
+                <li><strong>Recipient:</strong> {{ $tracking->shippingDetail->client_name }}</li>
+                <li><strong>Email:</strong> {{ $tracking->shippingDetail->client_email }}</li>
+                <li><strong>Phone:</strong> {{ $tracking->shippingDetail->client_phone }}</li>
+                <li><strong>Delivery Address:</strong> {{ $tracking->shippingDetail->client_address }}</li>
+                <li><strong>Shipment Origin:</strong> {{ $tracking->shippingDetail->origin }}</li>
+                <li><strong>Luggage Items:</strong>
+                    <ul>
+                        @foreach($tracking->shippingDetail->client_luggage_items as $item)
+                            <li>{{ $item['type'] }} — Qty: {{ $item['quantity'] }} @if(!empty($item['weight'])) ({{ $item['weight'] }} kg) @endif</li>
+                        @endforeach
+                    </ul>
+                </li>
+                <li><strong>Current Status:</strong> <span style="color: #f59e0b;">● Registered - Awaiting Shipment</span></li>
             </ul>
-        </li>
-        <li><strong>Current Status:</strong> <span style="color: #f59e0b;">● Registered - Awaiting Shipment</span></li>
-    </ul>
-</div>
-
+        </div>
 
         <p style="text-align: center;">
             <strong>Track your shipment here:</strong><br>
@@ -108,7 +109,7 @@
             <p>For any questions or assistance, please contact our support team:</p>
             <p>📞 Phone: +447742663627<br>
                📧 Email: quickdropexpress.com@gmail.com</p>
-            
+
             <p style="margin-top: 20px;">
                 <strong>Sincerely,</strong><br>
                 Logistics Team<br>

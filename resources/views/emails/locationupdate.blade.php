@@ -57,6 +57,25 @@
             border-top: 1px solid #e5e7eb;
             color: #6b7280;
         }
+        .agent-contact {
+            background: #e0f2fe;
+            padding: 15px;
+            border-radius: 8px;
+            margin-top: 20px;
+        }
+        .agent-contact a {
+            color: #1e40af;
+            text-decoration: none;
+            font-weight: bold;
+        }
+        .agent-contact ul {
+            list-style-type: none;
+            padding-left: 0;
+            margin: 0;
+        }
+        .agent-contact li {
+            margin-bottom: 6px;
+        }
     </style>
 </head>
 <body>
@@ -71,17 +90,17 @@
         <p>Your package has left our facility and is now speeding its way to you!</p>
 
         <div class="tracking-code">
-             <li><strong>TCode:</strong>   {{ $tracking->tracking_code }}</li>
-          
+            <strong>TCode:</strong> {{ $tracking->tracking_code }}
         </div>
 
         <div class="details">
             <p><strong>Delivery Details:</strong></p>
             <ul>
-                 <li><strong>From:</strong> {{ $tracking->shippingDetail->sender_name}}</li>
+                <li><strong>From:</strong> {{ $tracking->shippingDetail->sender_name }}</li>
+                <li><strong>Origin:</strong> {{ $tracking->shippingDetail->origin ?? 'Not specified' }}</li>
                 <li><strong>Recipient:</strong> {{ $tracking->shippingDetail->client_name }}</li>
                 <li><strong>Phone:</strong> {{ $tracking->shippingDetail->client_phone }}</li>
-                <li><strong>Delivery Address:</strong> {{ $tracking->shippingDetail->client_address }}</li>
+                <li><strong>Destination:</strong> {{ $tracking->shippingDetail->client_address }}</li>
                 <li><strong>Package Contents:</strong>
                     <ul>
                         @foreach($tracking->shippingDetail->client_luggage_items as $item)
@@ -89,12 +108,32 @@
                         @endforeach
                     </ul>
                 </li>
-                <li><strong>Current Status:</strong> <span style="color: #f59e0b;">● In Transit - Active Tracking</span></li>
+                <li><strong>Current Status:</strong> 
+                    <span style="color: #f59e0b;">● In Transit - Active Tracking</span>
+                </li>
             </ul>
+
+            <!-- ✅ Agent Contact -->
+            <div class="agent-contact">
+                <ul>
+                    <li><strong>Assigned Agent:</strong> {{ $tracking->shippingDetail->agent_name ?? 'Not assigned' }}</li>
+                    <li>
+                        <strong>WhatsApp:</strong> 
+                        @if(!empty($tracking->shippingDetail->agent_whatsapp))
+                            <a href="https://wa.me/{{ preg_replace('/\D/', '', $tracking->shippingDetail->agent_whatsapp) }}" target="_blank">
+                                {{ $tracking->shippingDetail->agent_whatsapp }}
+                            </a>
+                        @else
+                            Not provided
+                        @endif
+                    </li>
+                </ul>
+            </div>
         </div>
 
-        <p style="text-align: center;">
-            <strong>Track your shipment here:</strong><br>
+        <!-- ✅ Track Button -->
+        <p style="text-align: center; margin-top: 30px;">
+            <strong>Or click below to track your shipment:</strong><br>
             <a href="{{ url('/track/' . $tracking->tracking_code) }}" class="button">
                 🔍 Track Your Package
             </a>

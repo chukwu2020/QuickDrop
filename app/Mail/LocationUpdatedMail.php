@@ -20,9 +20,14 @@ class LocationUpdatedMail extends Mailable
         $this->locationText = $locationText;
     }
 
+
     public function build()
-    {
-        return $this->subject('📍 PACKAGE LOCATION UPDATE - ' . $this->tracking->tracking_code)
-                    ->view('emails.locationupdate');
-    }
+{
+    return $this->from('no-reply@quickdropexpress.marketmindinvestments.com', 'QuickDrop Express')
+               
+                ->subject('Package Location Update - ' . $this->tracking->tracking_code)
+
+                ->view('emails.locationupdate');
+}
+
 }

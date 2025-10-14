@@ -134,15 +134,18 @@
         gap: 0 !important;
     }
 
+
+
     .main-content {
-        flex: 1;
-        display: flex;
-        flex-direction: column;
-        justify-content: center;
-        margin-top: -15rem !important;
-        padding-top: 0 !important;
-        gap: 0 !important;
-    }
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    margin-top: -22rem !important; /* reduce from -15rem to -6rem */
+    padding-top: 0 !important;
+    gap: 0 !important;
+}
+
 
     /* Location Icon - Bigger and Blinking */
     .location-icon-blink {
@@ -209,7 +212,7 @@
 <div class="min-h-screen-main">
     <div class="content-wrapper">
         {{-- Compact Banner --}}
-        <div class="text-center bg-cover bg-center text-white relative overflow-hidden compact-banner" style="background-image: url('/assets/img/page-banner.jpg'); padding: 80px 0; background-position: center;">
+        <div class="text-center bg-cover bg-center text-white relative overflow-hidden compact-banner" style="background-image: url('/assets/img/page-banner.jpg'); padding: 40px 0; background-position: center;">
             <div class="absolute inset-0 bg-black opacity-20"></div>
             
             <div class="absolute top-0 left-0 w-full h-full overflow-hidden pointer-events-none">
@@ -268,76 +271,98 @@
 
                         {{-- Details Table with Current Location --}}
                         <div class="overflow-hidden rounded-lg border border-gray-200 mb-4">
-                            <table class="w-full compact-text font-semibold text-gray-800">
-                                <tbody class="divide-y divide-gray-200">sender_name
-                                    @php
-                                        $details = [
-                                              ['icon' => '👤', 'label' => 'From', 'value' => $tracking->shippingDetail->sender_name],
-                                            ['icon' => '👤', 'label' => 'Name', 'value' => $tracking->shippingDetail->client_name],
-                                            ['icon' => '📧', 'label' => 'Email', 'value' => $tracking->shippingDetail->client_email],
-                                            ['icon' => '📞', 'label' => 'Phone', 'value' => $tracking->shippingDetail->client_phone],
-                                            ['icon' => '🏠', 'label' => 'Address', 'value' => $tracking->shippingDetail->client_address],
-                                        ];
-                                    @endphp
-                                    
-                                    @foreach ($details as $index => $detail)
-                                    <tr class="hover:bg-indigo-50 transition-colors duration-200 slide-in-up" style="animation-delay: {{ $index * 0.1 }}s">
-                                        <td class="compact-table td w-1/3 text-indigo-700 font-bold">
-                                            <div class="flex items-center gap-2">
-                                                <span class="text-base">{{ $detail['icon'] }}</span>
-                                                <span>{{ $detail['label'] }}</span>
-                                            </div>
-                                        </td>
-                                        <td class="compact-table td font-medium break-words">{{ $detail['value'] }}</td>
-                                    </tr>
-                                    @endforeach
+                         <table class="w-full compact-text font-semibold text-gray-800 g-2">
+    <tbody class="divide-y divide-gray-200">
+       @php
+$details = [
+    ['icon' => '', 'label' => 'From', 'value' => $tracking->shippingDetail->sender_name],
+    ['icon' => '', 'label' => 'Origin', 'value' => $tracking->shippingDetail->origin ?? 'Not specified'],
+    ['icon' => '', 'label' => 'Recipient', 'value' => $tracking->shippingDetail->client_name],
+    ['icon' => '', 'label' => 'Email', 'value' => !empty($tracking->shippingDetail->client_email)
+        ? '<a href="mailto:' . $tracking->shippingDetail->client_email . '" class="text-indigo-600 hover:text-indigo-900 underline" title="Click to email">' . $tracking->shippingDetail->client_email . '</a>'
+        : 'Not provided'
+    ],
+    ['icon' => '', 'label' => 'Phone', 'value' => $tracking->shippingDetail->client_phone],
+    ['icon' => '', 'label' => 'Address', 'value' => $tracking->shippingDetail->client_address],
+    ['icon' => '', 'label' => ' Agent-Name', 'value' => $tracking->shippingDetail->agent_name ?? 'Not assigned'],
+    ['icon' => '', 'label' => 'Agent Number/Whatsapp', 'value' => !empty($tracking->shippingDetail->agent_whatsapp) 
+        ? '<a href="https://wa.me/' . preg_replace("/\D/", "", $tracking->shippingDetail->agent_whatsapp) . '" target="_blank" class="text-green-600 hover:text-green-900 underline" title="Click to chat on WhatsApp">' . $tracking->shippingDetail->agent_whatsapp . '</a>'
+        : 'Not provided'
+    ],
+];
+@endphp
 
-                                    {{-- Current Location Row with Blinking Icon --}}
-                                    <tr class="hover:bg-indigo-50 transition-colors duration-200 slide-in-up bg-red-50" style="animation-delay: 0.4s">
-                                        <td class="compact-table td w-1/3 text-indigo-700 font-bold">
-                                            <div class="flex items-center gap-2">
-                                                <svg class="location-icon-blink" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"></path>
-                                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path>
-                                                </svg>
-                                                <span>Current Location</span>
-                                            </div>
-                                        </td>
-                                        <td class="compact-table td font-bold text-red-600 break-words">{{ $tracking->location_text }}</td>
-                                    </tr>
-                                    
-                                    {{-- Items Section --}}
-                                    <tr class="slide-in-up" style="animation-delay: 0.5s">
-                                        <td class="compact-table td text-indigo-700 font-bold align-top">
-                                            <div class="flex items-center gap-2">
-                                                <span class="text-base">📦</span>
-                                                <span>Items</span>
-                                            </div>
-                                        </td>
-                                        <td class="compact-table td">
-                                            <div class="space-y-2">
-                                                @foreach ($tracking->shippingDetail->client_luggage_items ?? [] as $item)
-                                                <div class="flex items-center justify-between bg-white border border-gray-200 rounded-lg p-2 hover:shadow-md transition-shadow duration-200">
-                                                    <div class="flex items-center gap-2">
-                                                        <div class="w-8 h-8 bg-indigo-100 rounded-lg flex items-center justify-center flex-shrink-0">
-                                                            <span class="text-indigo-600 text-sm">📦</span>
-                                                        </div>
-                                                        <div class="min-w-0">
-                                                            <div class="font-bold text-gray-800 text-xs truncate">{{ $item['type'] }}</div>
-                                                            <div class="text-xs text-gray-600">Qty: {{ $item['quantity'] }}</div>
-                                                        </div>
-                                                    </div>
-                                                    <div class="text-right flex-shrink-0 ml-2">
-                                                        <div class="font-bold text-indigo-600 text-sm">{{ $item['weight'] }} kg</div>
-                                                        <div class="text-xs text-gray-500">Weight</div>
-                                                    </div>
-                                                </div>
-                                                @endforeach
-                                            </div>
-                                        </td>
-                                    </tr>
-                                </tbody>
-                            </table>
+
+        @foreach ($details as $index => $detail)
+        <tr class="hover:bg-indigo-50 transition-colors duration-200 slide-in-up" style="animation-delay: {{ $index * 0.1 }}s">
+            <td class="compact-table td w-1/3 text-indigo-700 font-bold">
+                <div class="flex items-center gap-2">
+                    <span class="text-base">{!! $detail['icon'] !!}</span>
+                    <span>{{ $detail['label'] }}</span>
+                </div>
+            </td>
+            <td class="compact-table td font-medium break-words">{!! $detail['value'] !!}</td>
+        </tr>
+        @endforeach
+
+        {{-- Current Location Row with Blinking Icon --}}
+        <tr class="hover:bg-indigo-50 transition-colors duration-200 slide-in-up bg-red-50" style="animation-delay: 0.5s">
+            <td class="compact-table td w-1/3 text-indigo-700 font-bold">
+                <div class="flex items-center gap-2">
+                    <svg class="location-icon-blink" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"></path>
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                    </svg>
+                    <span>Current Location</span>
+                </div>
+            </td>
+            <td class="compact-table td font-bold text-red-600 break-words">{{ $tracking->location_text }}</td>
+        </tr>
+
+        {{-- Current Status --}}
+        <tr class="hover:bg-indigo-50 transition-colors duration-200 slide-in-up bg-yellow-50" style="animation-delay: 0.6s">
+            <td class="compact-table td w-1/3 text-indigo-700 font-bold">
+                <div class="flex items-center gap-2">
+                    <span>🚚</span>
+                    <span>Status</span>
+                </div>
+            </td>
+            <td class="compact-table td font-bold text-yellow-700 break-words">In Transit - Active Tracking</td>
+        </tr>
+
+        {{-- Items Section --}}
+        <tr class="slide-in-up" style="animation-delay: 0.7s">
+            <td class="compact-table td text-indigo-700 font-bold align-top">
+                <div class="flex items-center gap-2">
+                    <span class="text-base">📦</span>
+                    <span>Items</span>
+                </div>
+            </td>
+            <td class="compact-table td">
+                <div class="space-y-2">
+                    @foreach ($tracking->shippingDetail->client_luggage_items ?? [] as $item)
+                    <div class="flex items-center justify-between bg-white border border-gray-200 rounded-lg p-2 hover:shadow-md transition-shadow duration-200">
+                        <div class="flex items-center gap-2">
+                            <div class="w-8 h-8 bg-indigo-100 rounded-lg flex items-center justify-center flex-shrink-0">
+                                <span class="text-indigo-600 text-sm">📦</span>
+                            </div>
+                            <div class="min-w-0">
+                                <div class="font-bold text-gray-800 text-xs truncate">{{ $item['type'] }}</div>
+                                <div class="text-xs text-gray-600">Qty: {{ $item['quantity'] }}</div>
+                            </div>
+                        </div>
+                        <div class="text-right flex-shrink-0 ml-2">
+                            <div class="font-bold text-indigo-600 text-sm">{{ $item['weight'] ?? 0 }} kg</div>
+                            <div class="text-xs text-gray-500">Weight</div>
+                        </div>
+                    </div>
+                    @endforeach
+                </div>
+            </td>
+        </tr>
+    </tbody>
+</table>
+
                         </div>
                     </div>
                 </div>
@@ -409,7 +434,7 @@
                                 ['status' => 'Received', 'active' => true],
                                 ['status' => 'In Transit', 'active' => true],
                                 ['status' => 'Out for Delivery', 'active' => true, 'blink' => true], 
-                                ['status' => 'Delivered', 'active' => false],
+                                ['status' => 'Ready for Pickup', 'active' => false],
                             ];
                         @endphp
 
@@ -520,7 +545,7 @@ if (statusIndicator) {
 <div id="global-loader" class="fixed inset-0 bg-white z-50 flex items-center justify-center transition-opacity duration-500">
     <div class="text-center">
         <div class="w-12 h-12 border-4 border-indigo-600 border-t-transparent rounded-full animate-spin mx-auto mb-3"></div>
-        <div class="text-indigo-600 text-sm font-semibold">Loading Tracking Information...</div>
+        <div class="text-indigo-600 text-sm font-semibold">Fetching Tracking Information...</div>
     </div>
 </div>
 

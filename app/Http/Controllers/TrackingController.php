@@ -39,8 +39,9 @@ class TrackingController extends Controller
         }
 
         // Generate unique tracking code
+
         do {
-            $code = strtoupper(Str::random(8));
+            $code = strtoupper(Str::random(6) . mt_rand(100, 999)); // 6 letters + 3 digits = 9 characters
         } while (Tracking::where('tracking_code', $code)->exists());
 
         Tracking::create([
@@ -60,31 +61,36 @@ class TrackingController extends Controller
     }
 
     public function updateLocation(Request $request, $id)
-    {
-        $request->validate([
-            'latitude' => 'required|numeric|between:-90,90',
-            'longitude' => 'required|numeric|between:-180,180',
-            'location_text' => 'nullable|string|max:255',
-        ]);
+{
+    $request->validate([
+        'latitude' => 'required|numeric|between:-90,90',
+        'longitude' => 'required|numeric|between:-180,180',
+        'location_text' => 'nullable|string|max:255',
+    ]);
 
-        $tracking = Tracking::findOrFail($id);
-        $tracking->location_text = $request->location_text;
-        $tracking->latitude = $request->latitude;
-        $tracking->longitude = $request->longitude;
-        $tracking->save();
+    $tracking = Tracking::findOrFail($id);
+    $tracking->location_text = $request->location_text;
+    $tracking->latitude = $request->latitude;
+    $tracking->longitude = $request->longitude;
+    $tracking->save();
 
-        try {
-            // ✅ Send location update email
-          Mail::to($tracking->shippingDetail->client_email)
-    ->send(new LocationUpdatedMail($tracking, $tracking->location_text));
+    try {
+        // ✅ Send location update email
+        Mail::to($tracking->shippingDetail->client_email)
+            ->send(new LocationUpdatedMail($tracking, $tracking->location_text));
 
-            return redirect()->route('trackings.editLocation', $id)
-                ->with('success', 'Location updated successfully and email sent to client.');
-        } catch (\Exception $e) {
-            return redirect()->route('trackings.editLocation', $id)
-                ->with('warning', 'Location updated but email failed to send: ' . $e->getMessage());
-        }
+        // ✅ Flash success message to session
+        return redirect()
+            ->route('trackings.editLocation', $id)
+            ->with('success', '✅ Location updated successfully and email sent to client!');
+            
+    } catch (\Exception $e) {
+        // ✅ Flash warning if email fails
+        return redirect()
+            ->route('trackings.editLocation', $id)
+            ->with('warning', '⚠️ Location updated but email failed: ' . $e->getMessage());
     }
+}
 
     public function showLocation()
     {
@@ -92,13 +98,13 @@ class TrackingController extends Controller
         return view('admin.tracking.show_location', compact('trackings'));
     }
 
-public function notifyShipped($id)
-{
-    $tracking = Tracking::with('shippingDetail')->findOrFail($id);
+    public function notifyShipped($id)
+    {
+        $tracking = Tracking::with('shippingDetail')->findOrFail($id);
 
-    Mail::to($tracking->shippingDetail->client_email)
-        ->send(new PackageShippedMail($tracking));
+        Mail::to($tracking->shippingDetail->client_email)
+            ->send(new PackageShippedMail($tracking));
 
-    return back()->with('success', 'Package shipped email sent.');
-}
+        return back()->with('success', 'Package shipped email sent.');
+    }
 }

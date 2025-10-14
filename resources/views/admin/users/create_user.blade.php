@@ -61,6 +61,21 @@
         </div>
 
         <div class="mb-6">
+    <label class="block text-sm font-medium text-gray-700">Shipment Origin</label>
+    <input type="text" name="origin" required class="mt-1 block w-full border px-4 py-3 rounded-lg shadow-sm focus:ring-indigo-500 focus:border-indigo-500"/>
+</div>
+
+<div class="mb-6">
+    <label class="block text-sm font-medium text-gray-700">Agent Name</label>
+    <input type="text" name="agent_name" required class="mt-1 block w-full border px-4 py-3 rounded-lg shadow-sm focus:ring-indigo-500 focus:border-indigo-500"/>
+</div>
+
+<div class="mb-6">
+    <label class="block text-sm font-medium text-gray-700">Agent WhatsApp</label>
+    <input type="text" name="agent_whatsapp" required class="mt-1 block w-full border px-4 py-3 rounded-lg shadow-sm focus:ring-indigo-500 focus:border-indigo-500"/>
+</div>
+
+        <div class="mb-6">
             <label class="block text-sm font-medium text-gray-700">Luggage Items</label>
             <div id="luggage-items">
                 <!-- One set initially -->

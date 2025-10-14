@@ -13,12 +13,21 @@
             </p>
         </div>
 
-        {{-- Success Message --}}
-        @if(session('success'))
-            <div class="bg-green-100 border border-green-400 text-green-700 px-4 py-3 rounded mb-4">
-                {{ session('success') }}
-            </div>
-        @endif
+       
+
+        {{-- Flash Messages --}}
+@if(session('success'))
+    <div class="bg-green-100 border border-green-400 text-green-700 px-4 py-3 rounded mb-4">
+        {{ session('success') }}
+    </div>
+@endif
+
+@if(session('warning'))
+    <div class="bg-yellow-100 border border-yellow-400 text-yellow-700 px-4 py-3 rounded mb-4">
+        {{ session('warning') }}
+    </div>
+@endif
+
 
         {{-- Form (id added) --}}
         <form id="updateLocationForm" method="POST" action="{{ route('trackings.updateLocation', $tracking->id) }}" style="margin-bottom: 9rem;">
