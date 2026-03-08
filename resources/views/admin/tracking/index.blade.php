@@ -76,12 +76,19 @@
                     <td>{{ $tracking->shippingDetail->client_name }}</td>
                     <td>{{ $tracking->shippingDetail->client_email }}</td>
                     <td>{{ $tracking->created_at->diffForHumans() }}</td>
-                    <td>
-                        <a href="{{ route('trackings.editLocation', $tracking->id) }}"
-                           class="text-indigo-600 hover:text-indigo-800 font-semibold">
-                           Edit Location
-                        </a>
-                    </td>
+                    <td class="space-x-3">
+
+<a href="{{ route('trackings.editLocation', $tracking->id) }}"
+class="text-indigo-600 hover:text-indigo-800 font-semibold">
+Edit Location
+</a>
+
+<a href="{{ route('trackings.sendMessageForm', $tracking->id) }}"
+class="text-green-600 hover:text-green-800 font-semibold">
+Send Message
+</a>
+
+</td>
                 </tr>
             @empty
                 <tr>

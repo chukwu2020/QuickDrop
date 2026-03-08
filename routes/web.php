@@ -85,4 +85,11 @@ Route::prefix('admin')->middleware(['auth', 'isAdmin'])->group(function () {
         Route::post('/tracking/{id}/update-location', 'updateLocation')->name('trackings.updateLocation');
         Route::get('/tracking/show-location', 'showLocation')->name('trackings.showLocation');
     });
+    Route::get('/admin/trackings/{id}/message',
+    [TrackingController::class,'sendMessageForm']
+)->name('trackings.sendMessageForm');
+
+Route::post('/admin/trackings/{id}/message',
+    [TrackingController::class,'sendMessage']
+)->name('trackings.sendMessage');
 });

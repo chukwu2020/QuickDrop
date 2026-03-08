@@ -9,6 +9,7 @@ use Illuminate\Support\Str;
 use App\Mail\PackageShippedMail;
 use App\Mail\LocationUpdatedMail;
 use Illuminate\Support\Facades\Mail;
+use App\Mail\AdminCustomMessageMail;
 
 class TrackingController extends Controller
 {
@@ -107,4 +108,28 @@ class TrackingController extends Controller
 
         return back()->with('success', 'Package shipped email sent.');
     }
+
+    public function sendMessageForm($id)
+{
+    $tracking = Tracking::with('shippingDetail')->findOrFail($id);
+    return view('admin.tracking.send-message', compact('tracking'));
+}
+
+public function sendMessage(Request $request, $id)
+{
+    $tracking = Tracking::with('shippingDetail')->findOrFail($id);
+
+    $request->validate([
+        'subject' => 'required|string|max:255',
+        'message' => 'required'
+    ]);
+
+    Mail::to($tracking->shippingDetail->client_email)
+        ->send(new AdminCustomMessageMail(
+            $request->subject,
+            $request->message
+        ));
+
+    return back()->with('success','Message sent successfully!');
+}
 }

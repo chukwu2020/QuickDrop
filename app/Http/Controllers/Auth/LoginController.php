@@ -82,7 +82,7 @@ class LoginController extends Controller
         if ($user->role_as == 1) { // Admin
             return redirect()->route('admin.dashboard');
         } elseif ($user->role_as == 0) { // User
-            return redirect()->route('user_dashboard');
+           return redirect('/');
             
 
         } else {

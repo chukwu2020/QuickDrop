@@ -2,7 +2,7 @@
 <html>
 <head>
     <meta charset="utf-8">
-    <title>🚀 Your Package is On The Way! - {{ $tracking->tracking_code }}</title>
+    <title> Your Package is On The Way! - {{ $tracking->tracking_code }}</title>
     <style>
         body {
             font-family: Arial, sans-serif;
@@ -80,7 +80,8 @@
 </head>
 <body>
     <div class="header">
-        <h1>🚀 YOUR PACKAGE IS ON THE MOVE!</h1>
+         <h1>📬 QUICKDROP EXPRESS</h1>
+        <h4> YOUR PACKAGE IS ON THE MOVE!</h4>
         <p>Fast-track delivery activated</p>
     </div>
 

@@ -61,7 +61,8 @@
 </head>
 <body>
     <div class="header">
-        <h1>📦 Your Package Has Been Registered</h1>
+         <h1>📬 QUICKDROP EXPRESS</h1>
+        <h4> Your Package Has Been Registered</h4>
         <p>We're getting your shipment ready for delivery</p>
     </div>
 
@@ -116,6 +117,3 @@
                 {{ config('app.name') }}
             </p>
         </div>
-    </div>
-</body>
-</html>
