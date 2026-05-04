@@ -12,11 +12,7 @@
         <table width="600" cellpadding="0" cellspacing="0" bgcolor="#ffffff" style="border-radius: 10px; overflow: hidden; box-shadow: 0 2px 8px rgba(0,0,0,0.08);">
 
           <!-- Header -->
-          <tr>
-            <td style="background-color: #2563eb; padding: 30px 20px; text-align: center;">
-              <img src="https://res.cloudinary.com/dswwq3xks/image/upload/v1752508147/mymarketmindmainlogo_qonmlk.png" alt="{{ config('app.name', 'Quickdrop Express') }}" style="height: 80px; width: auto; display: block; margin: 0 auto;">
-            </td>
-          </tr>
+       
 
           <!-- Body -->
           <tr>
